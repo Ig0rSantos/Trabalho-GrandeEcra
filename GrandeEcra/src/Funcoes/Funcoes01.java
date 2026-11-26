@@ -150,7 +150,7 @@ public class Funcoes01 {
     }
 
     /**
-     * lê os ficheiros da pasta "File"
+     * lFunção que ê os ficheiros da pasta "File"
      *
      * @param caminho
      * @throws FileNotFoundException
@@ -167,10 +167,11 @@ public class Funcoes01 {
     }
 
     /**
-     * Entra no sub menu do admin
+     * Função que apresenta o subMenu do admin
      *
      * @throws FileNotFoundException
-     */
+     * Retorna o subMenu do adnib
+     */ 
     public static void subMenuAdmin() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
 
