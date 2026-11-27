@@ -2,14 +2,18 @@ package Funcoes;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.Scanner;
+
+import static Menus.MenuAdmin.menuAdmin;
+import static Menus.MenuCliente.menuCliente;
 
 public class Funcoes01 {
 
     /**
      * Função que permite ver o menu inicial
      *
-     * @throws FileNotFoundException
+     * @throws FileNotFoundException Retorna o menu inicial com as opções de escolha para cliente e admin
      */
     public static void menuInicial() throws FileNotFoundException {
 
@@ -31,10 +35,9 @@ public class Funcoes01 {
 
             switch (opcao) {
 
-
                 case 1:// Cliente
                     menuCliente();
-                    System.out.println("Admin");
+                    System.out.println("Cliente");
                     input.nextLine(); //Limpa o buffer
                     break;
 
@@ -46,11 +49,12 @@ public class Funcoes01 {
                     System.out.print("Password: ");
                     String passwordInput = input.next();
 
-                    if (lerUserPass("File/GrandeEcra_AdminLogin.csv", usernameInput, passwordInput)) {
+                    if (lerUserPass("GrandeEcra/File/GrandeEcra_AdminLogin.csv", usernameInput, passwordInput)) {
                         menuAdmin();
                     } else {
                         System.out.println("Credenciais inválidas!");
                     }
+                    break;
 
                 case 0:
                     System.out.println("Sair");
@@ -87,70 +91,12 @@ public class Funcoes01 {
                 return true;
             }
         }
-        return false; // TODO: alterado para false
+        return false;
     }
 
-
-    public static void menuAdmin() throws FileNotFoundException {
-
-        Scanner input = new Scanner(System.in);
-
-        int opcao;
-
-        do {
-            System.out.println("\n =========== MENU ADMIN ===========");
-
-            System.out.println("\n1. Consultar ficheiros");
-            System.out.println("2. Estatisticas gerais de vendas");
-            System.out.println("3. Receita por sala");
-            System.out.println("4. Receita por filme");
-            System.out.println("5. Top 3 filmes com maior receita");
-            System.out.println("6. Resetar lotação de uma sala");
-            System.out.print("0. \nvoltar: ");
-            opcao = input.nextInt();
-
-
-            switch (opcao) {
-
-                case 1:
-                    subMenuAdmin(); // consultar o sub menu do admim para ler os ficheiros
-
-                    System.out.println("Consultar ficheiros");
-                    input.nextLine(); //Limpa o buffer
-                    break;
-
-                case 2:
-                    //estatisticaDeVendas(); // ler as estatisticas
-                   // String totalVendido;
-                    //System.out.println("Total de bilhetes vendidos: " + totalVendido);
-                  //  System.out.println("Receita total: " + receitaTotalBilhetes);
-                 //   System.out.println("valor médio por bilhete" + valorMedioBilhete);
-
-                    break;
-
-                case 3:
-                    System.out.println("Receita por sala");
-                    break;
-
-                case 4:
-                    System.out.println("Receita por sala");
-                    break;
-
-                case 5:
-                    System.out.println("Receita por sala");
-                    break;
-
-                case 6:
-                    System.out.println("Receita por sala");
-                    break;
-
-            }
-
-        } while (opcao != 0);
-    }
-
+    
     /**
-     * lFunção que ê os ficheiros da pasta "File"
+     * lFunção que lê os ficheiros da pasta "File"
      *
      * @param caminho
      * @throws FileNotFoundException
@@ -167,11 +113,125 @@ public class Funcoes01 {
     }
 
     /**
+     * Função que lê o número de linhas de um ficheiro
+     *
+     * @param caminho Conteúdo que queremos ler
+     * @return número de linhas de um ficheiro txt
+     * @throws FileNotFoundException caso o ficheiro não seja encontrado
+     */
+    public static int contarNumeroLinhas(String caminho) throws FileNotFoundException {
+
+        File ficheiro = new File(caminho);
+        Scanner sc = new Scanner(ficheiro);
+
+        int numeroLinhas = 0;
+
+        while (sc.hasNextLine()) {
+            numeroLinhas++;
+            sc.nextLine();
+        }
+        return numeroLinhas;
+    }
+
+
+    /**
+     * Função que lê o número de linhas de um ficheiro
+     *
+     * @param caminho   Conteúdo que queremos ler
+     * @param separador
+     * @return número de linhas de um ficheiro txt
+     * @throws FileNotFoundException caso o ficheiro não seja encontrado
+     */
+    public static int contarNumeroColunas(String caminho, String separador) throws FileNotFoundException {
+
+        File ficheiro = new File(caminho);
+        Scanner sc = new Scanner(ficheiro);
+
+        String primeiraLinha = sc.nextLine();
+
+        String[] linhaSeparada = primeiraLinha.split(separador);
+
+        return linhaSeparada.length;
+    }
+
+    // -+-+-+-+-+-+-+-++- EXCLUIR CABEÇALHO PARA A MATRIZ -+-+-+-+-+-+-+-++-
+
+    /**
+     * Função que lê o conteudo de um ficheiro para uma matriz, excluindo o cabeçalho
+     *
+     * @param caminho caminho para o ficheiro
+     * @return matriz string com o conteudo do ficheiro
+     * @throws FileNotFoundException caso o ficheiro não seja encontrado
+     */
+    public static String[][] lerFicheiroParaMatrizSemCabecalho(String caminho, String separador) throws FileNotFoundException {
+
+        int numeroLinhasFicheiro = contarNumeroLinhas(caminho);
+        int numeroColunasFicheiro = contarNumeroColunas(caminho, separador);
+
+        String[][] matriz = new String[numeroLinhasFicheiro - 1][numeroColunasFicheiro];
+
+        File ficheiro = new File(caminho);
+        Scanner sc = new Scanner(ficheiro);
+
+        sc.nextLine(); // avançar sem o cabeçalho
+
+        int linhaPreencher = 0;
+
+        while (sc.hasNextLine()) {
+
+            String linhaAtual = sc.nextLine();
+            String[] linhaSeparada = linhaAtual.split(separador);
+
+            for (int linha = 0; linha < linhaSeparada.length; linha++) {
+                matriz[linhaPreencher][linha] = linhaSeparada[linha];
+            }
+            linhaPreencher++;
+        }
+        return matriz;
+    }
+// -+-+-+-+-+-+-+-++- INCLUIR CABEÇALHO PARA A MATRIZ -+-+-+-+-+-+-+-++-
+
+    /**
+     * Função que lê o conteudo de um ficheiro para uma matriz, Incluindo o cabeçalho
+     *
+     * @param caminho caminho para o ficheiro
+     * @return matriz string com o conteudo do ficheiro
+     * @throws FileNotFoundException caso o ficheiro não seja encontrado
+     */
+    public static String[][] lerFicheiroParaMatrizIncluindoCabecalho(String caminho, String separador) throws FileNotFoundException {
+
+        int numeroLinhasFicheiro = contarNumeroLinhas(caminho);
+        int numeroColunasFicheiro = contarNumeroColunas(caminho, separador);
+
+        String[][] matriz = new String[numeroLinhasFicheiro][numeroColunasFicheiro];
+
+        File ficheiro = new File(caminho);
+        Scanner sc = new Scanner(ficheiro);
+
+        //sc.nextLine(); // excluí o cabeçalho de um ficheiro
+
+        int linhaPreencher = 0;
+
+        while (sc.hasNextLine()) {
+
+            String linhaAtual = sc.nextLine();
+            String[] linhaSeparada = linhaAtual.split(separador);
+
+            for (int coluna = 0; coluna < linhaSeparada.length; coluna++) {
+                matriz[linhaPreencher][coluna] = linhaSeparada[coluna];
+            }
+            linhaPreencher++;
+        }
+        return matriz;
+    }
+
+// -+-+-+-+-+-+-+-++-+-+-+ 1. Consultar ficheiros +-+-+-+-+-+-+-+-+-+
+
+    /**
      * Função que apresenta o subMenu do admin
      *
-     * @throws FileNotFoundException
-     * Retorna o subMenu do adnib
-     */ 
+     * @throws FileNotFoundException Retorna o subMenu do adnib
+     */
     public static void subMenuAdmin() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
 
@@ -196,46 +256,36 @@ public class Funcoes01 {
             switch (opcao) {
 
                 case 1:
-                    consultarFicheiros("File/GrandeEcra_AdminLogin.csv");
+                    consultarFicheiros("GrandeEcra/File/GrandeEcra_AdminLogin.csv");
                     //input.nextLine(); //Limpa o buffer
                     break;
-
                 case 2:
-                    consultarFicheiros("File/GrandeEcra_Bilhetes.csv");
+                    consultarFicheiros("GrandeEcra/File/GrandeEcra_Bilhetes.csv");
                     break;
-
                 case 3:
-                    consultarFicheiros("File/GrandeEcra_Cartaz.txt");
+                    consultarFicheiros("GrandeEcra/File/GrandeEcra_Cartaz.txt");
                     break;
-
                 case 4:
-                    consultarFicheiros("File/GrandeEcra_Copyright.txt");
+                    consultarFicheiros("GrandeEcra/File/GrandeEcra_Copyright.txt");
                     break;
-
                 case 5:
-                    consultarFicheiros("File/GrandeEcra_Filmes.csv");
+                    consultarFicheiros("GrandeEcra/File/GrandeEcra_Filmes.csv");
                     break;
-
                 case 6:
-                    consultarFicheiros("File/GrandeEcra_Quiz.csv");
+                    consultarFicheiros("GrandeEcra/File/GrandeEcra_Quiz.csv");
                     break;
-
                 case 7:
-                    consultarFicheiros("File/Sala_Mar.csv");
+                    consultarFicheiros("GrandeEcra/File/Sala_Mar.csv");
                     break;
-
                 case 8:
-                    consultarFicheiros("File/Sala_Sol.csv");
+                    consultarFicheiros("GrandeEcra/File/Sala_Sol.csv");
                     break;
-
                 case 9:
-                    consultarFicheiros("File/Sala_Terra.csv");
+                    consultarFicheiros("GrandeEcra/File/Sala_Terra.csv");
                     break;
-
                 case 0:
                     System.out.println("Voltar");
                     break;
-
                 default:
                     System.out.println("Opção Inválida!");
                     break;
@@ -243,131 +293,285 @@ public class Funcoes01 {
 
         } while (opcao != 0);
     }
+
+
     //---------------------------------BILHETES----------------------------
 
+    // +-+-+-+-+-+-++-+-+-++-+-+-+ 2. Estatísticas gerais de vendas+-+-+-+-+-++-+-+
+
     /**
-     * Função que calcula valores dos bilhetes
+     * Função para calcular o valor total dos bilhetes
      *
-     * @return total de bilhetes vendidos, receita total e o valor médio por bilhete
+     * @param matriz
+     * @return valor total de todos os bilhetes
      * @throws FileNotFoundException
      */
-    public static double estatisticaDeVendas(String[][] matriz) throws FileNotFoundException {
+    public static double receitaDasVendas(String[][] matriz) {
 
         double totalVendido = 0;
 
-
+        // TODO:linha =1 para ignorar o cabeçalho no ficheiro
         for (int linha = 0; linha < matriz.length; linha++) {
             totalVendido += Double.parseDouble(matriz[linha][10]);
         }
 
         return totalVendido;
-        
+
     }
 
     /**
-     * F
+     * Função que l~e a matriz e devolve o numero de bilhetes vendidos
+     *
      * @param matriz
-     * @return
+     * @return total de bilhetes vendidos
+     */
+    public static int bilhetesVendidos(String[][] matriz) {
+
+        // saber quantas linhas existe retorna os numero de bilhetes
+        return matriz.length;
+    }
+
+    /**
+     * Função que lê o valor médio dos bilhetes
+     *
+     * @return o valor medio dos bilhetes
      * @throws FileNotFoundException
      */
-    public static double valorMedio(String[][] matriz) throws FileNotFoundException {
+    public static double valorMedio(String[][] matriz) {
 
-        String[][] matriz1 = matriz;
-        estatisticaDeVendas(String[][]matriz1) //invocar a função acima!!
-        double valorMedio = 0;
+        // bilhetes que estão na matriz
+        int totalBilhetes = bilhetesVendidos(matriz);
 
+        // evita a divisão por zero bilhetes!
+        if (totalBilhetes == 0) {
+            return 0;
+        }
+        // valor médio = receita total / número de bilhetes
+        double totalReceita = receitaDasVendas(matriz);
 
-        for (int linha = 0; linha < matriz1.length; linha++) {
-            
-         
+        return totalReceita / totalBilhetes;
+    }
+
+    // -+-+-+-+-+-++-+-estatísticas de vendas agregando todas as funções anteriores +-+-+-+-+-+-+-+-+
+
+    /**
+     * Função que apresenta as estatísticas de vendas agregando todas anteriores
+     */
+    public static void estatisticasDeVendas() throws FileNotFoundException {
+
+        String[][] matriz = lerFicheiroParaMatrizSemCabecalho("GrandeEcra/File/GrandeEcra_Bilhetes.csv", ";");
+
+        int totalBilhetes = bilhetesVendidos(matriz);
+
+        double receitaTotal = receitaDasVendas(matriz);
+
+        double valorMedioBilhete = valorMedio(matriz);
+
+        // duas casas decimais apenas
+        System.out.println("Total de bilhetes vendidos: " + totalBilhetes);
+
+        System.out.println("Receita total: " + receitaTotal + "EUR");
+
+        System.out.println("Valor médio por bilhete: " + valorMedioBilhete + "EUR");
+    }
+
+    // +-+-+-+-+-+-+-+-+ 3. Receita por sala +-+-+-+-+-+-+-
+
+    /**
+     * Função que calcula o valor de cada sala
+     *
+     * @throws FileNotFoundException Retorna os bilhetes vendidos e o valor total da sala
+     */
+    public static void receitaPorSala() throws FileNotFoundException {
+
+        String[][] matriz = lerFicheiroParaMatrizSemCabecalho("GrandeEcra/File/GrandeEcra_Bilhetes.csv", ";");
+
+        int bilhetesMar = 0;
+        int bilhetesSol = 0;
+        int bilhetesTerra = 0;
+
+        double receitaMar = 0;
+        double receitaSol = 0;
+        double receitaTerra = 0;
+
+        for (int linha = 0; linha < matriz.length; linha++) {
+
+            if (matriz[linha][6].equals("Mar")) {
+
+                bilhetesMar++;
+
+                receitaMar += Double.parseDouble(matriz[linha][10]);
+            }
+
+            if (matriz[linha][6].equals("Sol")) {
+
+                bilhetesSol++;
+
+                receitaSol += Double.parseDouble(matriz[linha][10]);
+            }
+
+            if (matriz[linha][6].equals("Terra")) {
+
+                bilhetesTerra++;
+
+                receitaTerra += Double.parseDouble(matriz[linha][10]);
+            }
         }
 
-        return valorMedio;
+        System.out.println("Na Sala Mar");
+        System.out.println("Quantidade de bilhetes vendidos: " + bilhetesMar);
+        System.out.printf("Valor total: " + receitaMar + "EUR");
 
+        System.out.println("Na Sala Sol");
+        System.out.println("Quantidade de bilhetes vendidos: " + bilhetesSol);
+        System.out.printf("Valor total: " + receitaSol + "EUR");
+
+        System.out.println("Na Sala Terra");
+        System.out.println("Quantidade de bilhetes vendidos: " + bilhetesTerra);
+        System.out.println("Valor total: " + receitaTerra + "EUR");
     }
 
 
-// valor medio é o retorno de estatiscas de venda a dividir pelo nr de bilhetes
-
-    // utilizar a mesma função para todas as outros files!
-
-
-
-    // ______________________________ AREA CLIENTE ___________________________
+    // +-+-+-+-+-+-+-+-+ 4. Receita por filme +-+-+-+-+-+-+-
 
     /**
+     * Função que calcula a receita de um filme
      *
+     * @throws FileNotFoundException Retorna o número de bilhetes vendidos e a receita total de um filme
      */
-    public static void menuCliente() {
+    public static void receitaPorFilme() throws FileNotFoundException {
 
         Scanner input = new Scanner(System.in);
 
-        int opcao;
+        String[][] matriz = lerFicheiroParaMatrizSemCabecalho("GrandeEcra/File/GrandeEcra_Bilhetes.csv", ";");
 
-        do {
-            System.out.println("\n =========== MENU CLIENTE ===========");
+        System.out.print("Qual o nome do filme a pesquisar: ");
+        String filme = input.nextLine();
 
-            System.out.println("\n1. Novo registo");
-            System.out.println("2. Consultar cartaz cinematografico");
-            System.out.println("3.  Pesquisar filmes");
-            System.out.println("4. Visualizar mapa de uma sala ");
-            System.out.println("5.  Reservar bilhetes");
-            System.out.println("6. Recomendar filmes");
-            System.out.println("7. Quiz cinematografico");
-            System.out.print("0. \nvoltar: ");
-            opcao = input.nextInt();
+        int bilhetesVendidos = 0;
+        double receitaTotal = 0;
 
+        for (int linha = 0; linha < matriz.length; linha++) {
 
-            switch (opcao) {
+            if (matriz[linha][5].equals(filme)) {
 
-                case 1:
-                    System.out.println("Novo registo");
-                    input.nextLine(); //Limpa o buffer
-                    break;
+                bilhetesVendidos++;
 
-                case 2:
-                    System.out.println("Consultar cartaz cinematografico");
-                    break;
-
-                case 3:
-                    System.out.println("Pesquisar filmes");
-                    break;
-
-                case 4:
-                    System.out.println(" Visualizar mapa de uma sala ");
-                    break;
-
-                case 5:
-                    System.out.println(" Reservar bilhetes ");
-                    break;
-
-                case 6:
-                    System.out.println(" Recomendar filmes ");
-                    break;
-
-                case 7:
-                    System.out.println(" Quiz cinematografico");
-                    break;
-
-                case 0:
-                    System.out.println("Voltar");
-                    break;
-
-                default:
-                    System.out.println("Opção Inválida!");
-                    break;
+                receitaTotal += Double.parseDouble(matriz[linha][10]);
             }
+        }
 
-        } while (opcao != 0);
+        // se não houver bilhetes vendidos
+        if (bilhetesVendidos == 0) {
+
+            System.out.println("Não há bilhetes para o filme: " + filme);
+
+        } else {
+
+            System.out.println("Nome do filme: " + filme);
+            System.out.println(" Quantidade de bilhetes vendidos: " + bilhetesVendidos);
+            System.out.println("Valor total de bilhetes vendidos: " + receitaTotal + " EUR");
+        }
     }
 
+
+    //-+-+-+-+-++-+-+-++-+-+-+ 5. Top 3 filmes com maior receita  +-+-+-++-+-+-+-+-+-
+    // TODO:
+    //      Calcular a receita total de cada filme e apresentar os três filmes com maior faturação, por ordem decrescente. Para cada
+    // TODO:
+    //      filme, imprimir o título, número de bilhetes vendidos e receita total. Em caso de empate, ordenar pelo título (ordem
+    //TODO:
+    //      alfabética). Se existirem menos de três filmes com vendas, apresentar apenas os existentes.
+
+
+    // +-+-+-+-+-+-+-+-+-+--++-+- 6. Resetar lotação de uma sala -+-+-+-+--+-+-+-+-
+
     /**
-     * Função que l~e o ficheiro da pasta File
+     * Função que escreve uma matriz para um ficheiro CSV
      *
-     * @param caminho
+     * @param caminho caminho do ficheiro
+     * @param matriz  matriz a guardar
      * @throws FileNotFoundException
      */
+    public static void escreverMatrizFicheiro(String[][] matriz, String caminho) throws FileNotFoundException {
+
+        File ficheiro = new File(caminho);
+
+        PrintWriter pw = new PrintWriter(ficheiro);
+
+        for (int linha = 0; linha < matriz.length; linha++) {
+
+            for (int coluna = 0; coluna < matriz[linha].length; coluna++) {
+
+                pw.print(matriz[linha][coluna]);
+
+                if (coluna < matriz[linha].length - 1) {
+
+                    pw.print(";");
+                }
+            }
+            pw.println();
+        }
+        pw.close();
+    }
+
+
+    /**
+     * Função que repõe a lotação de uma sala
+     *
+     * @throws FileNotFoundException
+     */
+    public static void resetarLotacaoSala() throws FileNotFoundException {
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Escolha entre as salas: Mar | Terra | Sol");
+        System.out.print("Nome da sala que pretende resetar: ");
+        String nomeSala = input.nextLine();
+
+        System.out.print("Deseja continuar? (S/N): ");
+        String validarOpcao = input.nextLine();
+
+        // Se a opção for diferente de S a operação é cancelada
+        if (!validarOpcao.equalsIgnoreCase("S")) {
+
+            System.out.println("Operação cancelada.");
+
+            return;
+        }
+
+        // Ler a matriz da sala escolhida
+        String[][] matriz = lerFicheiroParaMatrizIncluindoCabecalho("GrandeEcra/File/Sala_" + nomeSala + ".csv", ";");
+
+        int lugaresLibertados = 0;
+
+        // Libertar todos os lugares
+        for (int linha = 0; linha < matriz.length; linha++) {
+
+            for (int coluna = 0; coluna < matriz[linha].length; coluna++) {
+
+                if (!matriz[linha][coluna].equals("0")) {
+
+                    lugaresLibertados++;
+
+                    matriz[linha][coluna] = "0";
+                }
+            }
+        }
+
+        // Guardar a nova matriz no ficheiro invocando a função anterior
+        escreverMatrizFicheiro(matriz, "GrandeEcra/File/Sala_" + nomeSala + ".csv");
+
+        // Calcular lugares totais da sala
+        int totalLugares = matriz.length * matriz[0].length;
+
+        System.out.println(lugaresLibertados + " lugares libertados.");
+        System.out.println("Na sala " + nomeSala + ": tem " + totalLugares + " lugares disponíveis de " + totalLugares+".");
+        System.out.println("Reposição de lugares feita com sucesso!");
+    }
+
+
+// ______________________________ AREA CLIENTE ___________________________
 
 }
-
 
