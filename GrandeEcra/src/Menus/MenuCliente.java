@@ -1,0 +1,80 @@
+package Menus;
+
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+import static Funcoes.Funcoes01.*;
+
+public class MenuCliente {
+
+
+    public static void menuCliente () {
+
+        Scanner input = new Scanner(System.in);
+
+        int opcao;
+
+        do {
+            System.out.println("\n =========== MENU CLIENTE ===========");
+
+            System.out.println("\n1. Novo registo");
+            System.out.println("2. Consultar cartaz cinematografico");
+            System.out.println("3.  Pesquisar filmes");
+            System.out.println("4. Visualizar mapa de uma sala ");
+            System.out.println("5.  Reservar bilhetes");
+            System.out.println("6. Recomendar filmes");
+            System.out.println("7. Quiz cinematografico");
+            System.out.print("0. \nvoltar: ");
+            opcao = input.nextInt();
+
+
+            switch (opcao) {
+
+                case 1:
+                    System.out.println("Novo registo");
+                    input.nextLine(); //Limpa o buffer
+                    break;
+
+                case 2:
+                    System.out.println("Consultar cartaz cinematografico");
+                    break;
+
+                case 3:
+                    System.out.println("Pesquisar filmes");
+                    break;
+
+                case 4:
+                    System.out.println(" Visualizar mapa de uma sala ");
+                    break;
+
+                case 5:
+                    System.out.println(" Reservar bilhetes ");
+                    break;
+
+                case 6:
+                    System.out.println(" Recomendar filmes ");
+                    break;
+
+                case 7:
+                    System.out.println(" Quiz cinematografico");
+                    break;
+
+                case 0:
+                    System.out.println("Voltar");
+                    break;
+
+                default:
+                    System.out.println("Opção Inválida!");
+                    break;
+            }
+
+        } while (opcao != 0);
+    }
+
+    public static void main(String[] args) throws FileNotFoundException {
+
+        // menu inicial que esta na pasta funcoes onde tem o menu do admin e opções
+        menuInicial();
+
+    }
+}
