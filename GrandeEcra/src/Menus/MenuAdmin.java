@@ -22,7 +22,7 @@ public class MenuAdmin {
             System.out.println("4. Receita por filme");
             System.out.println("5. Top 3 filmes com maior receita");
             System.out.println("6. Resetar lotação de uma sala");
-            System.out.print("0. \nvoltar: ");
+            System.out.print("0. voltar: ");
             opcao = input.nextInt();
 
 

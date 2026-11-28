@@ -94,7 +94,7 @@ public class Funcoes01 {
         return false;
     }
 
-    
+
     /**
      * lFunção que lê os ficheiros da pasta "File"
      *
@@ -442,7 +442,7 @@ public class Funcoes01 {
     public static void receitaPorFilme() throws FileNotFoundException {
 
         Scanner input = new Scanner(System.in);
-
+        // ler ficheiro para a matriz
         String[][] matriz = lerFicheiroParaMatrizSemCabecalho("GrandeEcra/File/GrandeEcra_Bilhetes.csv", ";");
 
         System.out.print("Qual o nome do filme a pesquisar: ");
@@ -543,6 +543,9 @@ public class Funcoes01 {
         // Ler a matriz da sala escolhida
         String[][] matriz = lerFicheiroParaMatrizIncluindoCabecalho("GrandeEcra/File/Sala_" + nomeSala + ".csv", ";");
 
+        // 0 = lugares livres
+        // 1= lugares ocupados
+
         int lugaresLibertados = 0;
 
         // Libertar todos os lugares
@@ -550,7 +553,7 @@ public class Funcoes01 {
 
             for (int coluna = 0; coluna < matriz[linha].length; coluna++) {
 
-                if (!matriz[linha][coluna].equals("0")) {
+                if (!matriz[linha][coluna].equals("0")) { // se valor na matriz for diferente de 0 conta como lugar livre
 
                     lugaresLibertados++;
 
@@ -573,5 +576,116 @@ public class Funcoes01 {
 
 // ______________________________ AREA CLIENTE ___________________________
 
-}
+
+// -+-+-+-+-+-+-+-+-+ 1. Novo registo +-+-+-+-+-+-+--+-+-+
+    // ver exercicios da FP01
+    /**
+     * Função que permite registar um novo cliente
+     */
+    public static void registoNovoCliente() {
+
+        Scanner input = new Scanner(System.in);
+
+        String nome;
+        String telefone;
+        String email;
+
+        System.out.print("Escreva o Nome do cliente: ");
+        nome = input.nextLine();
+
+        System.out.print("Escreva contacto telefónico do cliente: ");
+        telefone = input.nextLine();
+
+        System.out.print("Escreva o email do cliente: ");
+        email = input.nextLine();
+
+        System.out.println("Novo cliente registado corretamente!");
+
+        System.out.println("Nome: " + nome);
+        System.out.println("Contacto telefónico: " + telefone);
+        System.out.println("Email: " + email);
+    }
+
+
+    // -+-+-+-+-+--+-+-+-+-+--+ 2. Consultar cartaz cinematográfico -+-+-+-+-+-+-+-+---+-+
+    // TODO: reutilizar a função "consultarFicheiros
+
+    /**
+     * Função que apresenta o cartaz cinematográfico
+     *
+     * @throws FileNotFoundException
+     */
+    public static void consultarCartazCine() throws FileNotFoundException {
+
+        consultarFicheiros("GrandeEcra/File/GrandeEcra_Cartaz.txt");
+    }
+
+    // +-+-+-+-++-+-+-+-+-+-+-+ 3. Pesquisar filmes +--+-+-+--+-+-+--+-+-+-
+    // TODO: utilizar a função receitaPorFilme
+    /*public static void pesquisarMusicasGenero(String[][] matriz, String genero) {
+
+        System.out.println("Músicas de " + genero);
+
+        for (int linha = 0; linha < matriz.length; linha++) {
+
+            if (matriz[linha][2].equals(genero)) {
+                System.out.println(matriz[linha][1] + " | " + matriz[linha][0]);
+            }
+
+        }*/
+
+    /**
+     * Função que pesquisa filmes por género
+     *
+     * @throws FileNotFoundException
+     */
+    public static void pesquisarFilmesGenero() throws FileNotFoundException {
+
+        Scanner input = new Scanner(System.in); // apresenta na consola
+        //ler ficheiro para a matriz
+        String [][] matriz = lerFicheiroParaMatrizSemCabecalho("GrandeEcra/File/GrandeEcra_Filmes.csv", ";");
+
+        System.out.print("Qual o nome do genero a pesquisar: ");
+        String genero = input.nextLine();
+
+        // assumior que não há filme, por isso a false
+        boolean encontrouFilmes = false;
+
+        //print na consola
+
+        System.out.println(" \nFilmes do género " + genero);
+
+        for (int linha = 0; linha < matriz.length; linha++) {
+
+            if (matriz[linha][2].equalsIgnoreCase(genero)) {
+
+                encontrouFilmes = true;
+
+                // imprimir dados do filme
+                System.out.println("--+-+-+-+-+-+-+-");
+
+                System.out.println("Título: " + matriz[linha][1]);
+                System.out.println("Realizador: " + matriz[linha][3]);
+                System.out.println("Ano: " + matriz[linha][4]);
+                System.out.println("Duração: " + matriz[linha][5]);
+                System.out.println("Idade mínima: " + matriz[linha][6]);
+                System.out.println("Classificação: " + matriz[linha][7]);
+            }
+        }
+
+        if (!encontrouFilmes) { // se no ciclo não encontrar filmes
+
+            System.out.println("Não foram encontrados filmes para o género " + genero);
+        }
+    }
+
+    // +-+-+-+-+-+-+-+-+-+-+- 4. Visualizar mapa de uma sala +-+-+-+-+-+-+
+
+    
+
+
+
+    }
+
+
 

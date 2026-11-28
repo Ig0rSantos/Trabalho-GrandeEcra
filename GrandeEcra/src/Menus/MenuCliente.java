@@ -8,7 +8,7 @@ import static Funcoes.Funcoes01.*;
 public class MenuCliente {
 
 
-    public static void menuCliente () {
+    public static void menuCliente () throws FileNotFoundException {
 
         Scanner input = new Scanner(System.in);
 
@@ -21,38 +21,44 @@ public class MenuCliente {
             System.out.println("2. Consultar cartaz cinematografico");
             System.out.println("3.  Pesquisar filmes");
             System.out.println("4. Visualizar mapa de uma sala ");
-            System.out.println("5.  Reservar bilhetes");
+            System.out.println("5. Reservar bilhetes");
             System.out.println("6. Recomendar filmes");
             System.out.println("7. Quiz cinematografico");
-            System.out.print("0. \nvoltar: ");
+            System.out.print("0. voltar: ");
             opcao = input.nextInt();
 
 
             switch (opcao) {
 
                 case 1:
-                    System.out.println("Novo registo");
+                    registoNovoCliente();
+                    System.out.println("\n Mais um cliente!");
                     input.nextLine(); //Limpa o buffer
                     break;
 
                 case 2:
-                    System.out.println("Consultar cartaz cinematografico");
+                    consultarCartazCine();
+                    System.out.println("\n Este foi o cartaz cinematografico");
                     break;
 
                 case 3:
-                    System.out.println("Pesquisar filmes");
+                    pesquisarFilmesGenero();
+                    System.out.println("\n Foram estes os filmes encontrados!");
                     break;
 
                 case 4:
-                    System.out.println(" Visualizar mapa de uma sala ");
+
+                    System.out.println(" \n Este é o mapa de uma sala ");
                     break;
 
                 case 5:
-                    System.out.println(" Reservar bilhetes ");
+
+                    System.out.println("\n Bilhete foi reservado!");
                     break;
 
                 case 6:
-                    System.out.println(" Recomendar filmes ");
+
+                    System.out.println("\n Boa Recomendação!");
                     break;
 
                 case 7:
