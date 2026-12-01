@@ -59,6 +59,7 @@ public class Funcoes01 {
 
                 case 0:
                     System.out.println("Sair");
+                    mostrarCopyright(); // apresentação do copyright
                     break;
 
                 default:
@@ -566,7 +567,7 @@ public class Funcoes01 {
         // Guardar a nova matriz no ficheiro invocando a função anterior
         escreverMatrizFicheiro(matriz, "GrandeEcra/File/Sala_" + nomeSala + ".csv");
 
-        // Calcular lugares totais da sala
+        // Calcular os lugares totais da sala
         int totalLugares = matriz.length * matriz[0].length;
 
         System.out.println(" concluido!");
@@ -625,6 +626,7 @@ public class Funcoes01 {
 
     // +-+-+-+-++-+-+-+-+-+-+-+ 3. Pesquisar filmes +--+-+-+--+-+-+--+-+-+-
     // TODO: utilizar a função receitaPorFilme
+
     /*public static void pesquisarMusicasGenero(String[][] matriz, String genero) {
 
         System.out.println("Músicas de " + genero);
@@ -685,7 +687,7 @@ public class Funcoes01 {
     // +-+-+-+-+-+-+-+-+-+-+- 4. Visualizar mapa de uma sala +-+-+-+-+-+-+
 
 
-  /*  reaproveitar:
+  /* TODO: reaproveitar:
    receitaPorSala()
     receitaPorFilme()
     resetarLotacaoSala()*/
@@ -747,7 +749,6 @@ public class Funcoes01 {
                     lugaresOcupados++;
                 }
             }
-
             System.out.println();
         }
 
@@ -755,12 +756,10 @@ public class Funcoes01 {
         int lotacaoTotal;
         lotacaoTotal = lugaresLivres + lugaresOcupados;
 
-
         // taxa de ocupação em percentagem
         double taxaOcupacao = 0;
 
         // inicialmente usei uma variavel nova, (double lugarOcupado=0), mas os valores davam sempre zero!
-
 
         if (lotacaoTotal > 0) {
 
@@ -776,7 +775,7 @@ public class Funcoes01 {
                 "Lotação: " + lotacaoTotal + "  Disponíveis: " + lugaresLivres + "  Ocupados: " + lugaresOcupados);
 
 
-        //System.out.println ("Taxa de ocupação: " + taxaOcupacao + "%");
+        //System.out.println ("Taxa de ocupação: " + taxaOcupacao + "%"); -> retornava com muitas casas decimais
 
         // reduzir a duas casas decimais -->printf( %.2f%%%n) --> o valor irá substituior o ".2f"
         System.out.printf(" Taxa de ocupaçãoé de: %.2f%%%n ", taxaOcupacao);
@@ -865,7 +864,7 @@ public class Funcoes01 {
 
             // guardar o nome dos 3 melhores filmes encontrados
 
-            // para a String filme foii executado após tentativas e consulta!
+            // para a String filme foi executado após tentativas de ordenação e construção e com consulta!
 
             String titulo1 = "";
             String titulo2 = "";
@@ -937,7 +936,7 @@ public class Funcoes01 {
 
                 // guardar os 3 melhores filmes
 
-                if (pontos > pontos1) {//feito após tentativas, depois consulta!
+                if (pontos > pontos1) {//feito após tentativasb e depois consulta!
 
                     pontos3 = pontos2;
                     titulo3 = titulo2;
@@ -1075,14 +1074,16 @@ public class Funcoes01 {
             for (int linha = 0; linha < numeroQuestoes; linha++) {
 
                 int indexSorteado = rd.nextInt(todasPerguntas.length);
+
                 System.out.println("Pergunta com index: " + indexSorteado);
 
+
+
                 System.out.println("========================== PERGUNTA DE CINEMA ==========================");
-                //System.out.println("Pergunta 1 de " + numeroQuestoes); --> não funcionou!
-
-                System.out.println(todasPerguntas[indexSorteado][0]);
-
-
+                int questoes=linha+1;// incrementa 1 numero ao numero de questões
+                System.out.println("Introduza apenas números entre 1 e 4.");
+                System.out.println("\n");
+                System.out.println("Pergunta " + (questoes) + " de " + numeroQuestoes + ": " + todasPerguntas[indexSorteado][0]);
 
                 // opções de resposta
                 System.out.println("1. " + todasPerguntas[indexSorteado][1]);
@@ -1124,7 +1125,22 @@ public class Funcoes01 {
             System.out.println("Percentagem de sucesso: " + taxa + "%");
             System.out.println("Classificação: " + classificacao);
         }
+
+
+        //+-+-+-+-+-+-+-+-+-+--+  SAÍDA DO PROGRAMA +-+--+-+-+-+-+-+-+-++-+
+   /**
+     * Função que apresenta os créditos do projeto
+     *
+     * @throws FileNotFoundException
+     */
+   // menu Inicial-> case 0
+    public static void mostrarCopyright() throws FileNotFoundException {
+
+        consultarFicheiros("GrandeEcra/File/GrandeEcra_Copyright.txt");
     }
+
+
+}
 
 
 

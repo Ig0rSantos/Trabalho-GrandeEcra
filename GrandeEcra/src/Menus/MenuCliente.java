@@ -54,12 +54,12 @@ public class MenuCliente {
 
                 case 5:
                     // TODO: reservarBilhetes()
-                    System.out.println("\n Bilhete foi reservado!");
+                    System.out.println("\n ** EM CONTRUÇÃO **!");
                     break;
 
                 case 6:
                     recomendarFilmes();
-                    System.out.println("\n Boa Recomendação!");
+                    System.out.println("\n Escolha um dos três!!");
                     break;
 
                 case 7:
@@ -83,6 +83,6 @@ public class MenuCliente {
 
         // menu inicial que esta na pasta funcoes onde tem o menu do admin e opções
         menuInicial();
-
+        //mostrarCopyright();
     }
 }
