@@ -19,12 +19,12 @@ public class MenuCliente {
 
             System.out.println("\n1. Novo registo");
             System.out.println("2. Consultar cartaz cinematografico");
-            System.out.println("3.  Pesquisar filmes");
+            System.out.println("3. Pesquisar filmes");
             System.out.println("4. Visualizar mapa de uma sala ");
             System.out.println("5. Reservar bilhetes");
             System.out.println("6. Recomendar filmes");
             System.out.println("7. Quiz cinematografico");
-            System.out.print("0. voltar: ");
+            System.out.print("0. Seleciona 0 para voltar: ");
             opcao = input.nextInt();
 
 
@@ -47,26 +47,28 @@ public class MenuCliente {
                     break;
 
                 case 4:
+                    visualizarMapaSala();
 
-                    System.out.println(" \n Este é o mapa de uma sala ");
+                    System.out.println(" \n Este é o mapa da sala ");
                     break;
 
                 case 5:
-
+                    // TODO: reservarBilhetes()
                     System.out.println("\n Bilhete foi reservado!");
                     break;
 
                 case 6:
-
+                    recomendarFilmes();
                     System.out.println("\n Boa Recomendação!");
                     break;
 
                 case 7:
                     System.out.println(" Quiz cinematografico");
+                    quizCinema();
                     break;
 
                 case 0:
-                    System.out.println("Voltar");
+                    System.out.println("Seleciona 0 para voltar");
                     break;
 
                 default:
