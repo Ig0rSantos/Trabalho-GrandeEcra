@@ -96,6 +96,8 @@ Apresenta:
 
 Número de lugares libertados
 Estado final da lotação
+
+
 🎟 Área Cliente
 1. Novo Registo
 
