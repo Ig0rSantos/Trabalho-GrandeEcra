@@ -707,32 +707,37 @@ public class Funcoes01 {
         String nomeSala = input.nextLine();
 
         // lê o ficheiro
-        String[][] matriz = lerFicheiroParaMatrizIncluindoCabecalho("GrandeEcra/File/Sala_" + nomeSala + ".csv", ";");
+        String[][] matriz = lerFicheiroParaMatrizIncluindoCabecalho(
+                "GrandeEcra/File/Sala_" + nomeSala + ".csv",
+                ";");
 
         int lugaresLivres = 0;
         int lugaresOcupados = 0;
 
+        // letras das filas da sala
+        String[] letras = {
+
+                "A", "B", "C", "D", "E", "F", "G",
+                "H", "I", "J", "K", "L", "M", "N",
+                "O", "P", "Q", "R", "S", "T", "U",
+                "V", "W", "X", "Y", "Z"
+        };
+
         System.out.println("Sala " + nomeSala);
 
-        //números dos lugares, lugar começa a 1 (1,2,3,..) (coluna +1)
+        // números dos lugares (1, 2, 3...)
         System.out.print("  ");
 
         for (int coluna = 0; coluna < matriz[0].length; coluna++) {
 
-            System.out.print((coluna + 1) + " "); // manter a mesma linha até final
+            System.out.print((coluna + 1) + " ");
         }
-
-        System.out.println(); // mudar para linha seguinte
+        System.out.println();
 
         // mostrar cada fila da sala
-
-        //trocar o número da linha numa letra (A, B, C, ...)
         for (int linha = 0; linha < matriz.length; linha++) {
 
-
-            char letraDaFila = (char) ('A' + linha);//executado após tentativas e consulta!
-
-            System.out.print(letraDaFila + " "); //executado após tentativas e consulta!
+            System.out.print(letras[linha] + " ");
 
             for (int coluna = 0; coluna < matriz[linha].length; coluna++) {
 
@@ -743,7 +748,6 @@ public class Funcoes01 {
                     lugaresLivres++;
 
                 } else {
-
                     System.out.print(" X");
 
                     lugaresOcupados++;
@@ -752,34 +756,30 @@ public class Funcoes01 {
             System.out.println();
         }
 
-        //calcular a lotação total de uma sala
+        // calcular a lotação total da sala
         int lotacaoTotal;
+
         lotacaoTotal = lugaresLivres + lugaresOcupados;
 
         // taxa de ocupação em percentagem
         double taxaOcupacao = 0;
 
-        // inicialmente usei uma variavel nova, (double lugarOcupado=0), mas os valores davam sempre zero!
-
+        // evitar divisão por zero
         if (lotacaoTotal > 0) {
-
-            // após consulta percebi que devo de utilizar a variavel acima inicializada como int, mas passar a ser double agora
             taxaOcupacao = ((double) lugaresOcupados / lotacaoTotal) * 100;
         }
 
         System.out.println();
 
-        System.out.println(" O - Disponível || X - Ocupado");
+        System.out.println("O - Disponível || X - Ocupado");
 
         System.out.println(
                 "Lotação: " + lotacaoTotal + "  Disponíveis: " + lugaresLivres + "  Ocupados: " + lugaresOcupados);
 
-
-        //System.out.println ("Taxa de ocupação: " + taxaOcupacao + "%"); -> retornava com muitas casas decimais
-
-        // reduzir a duas casas decimais -->printf( %.2f%%%n) --> o valor irá substituior o ".2f"
-        System.out.printf(" Taxa de ocupaçãoé de: %.2f%%%n ", taxaOcupacao);
+        // apresentar a taxa de ocupação com duas casas decimais
+        System.out.printf("Taxa de ocupação é de: %.2f%%%n", taxaOcupacao);
     }
+
 
 // +-+-+-+-+-+-+-+-+-+-+- 5. Reservar bilhetes +-+-+-+-+-+-+
 /*TODO: reutilizar
@@ -864,7 +864,7 @@ public class Funcoes01 {
 
             // guardar o nome dos 3 melhores filmes encontrados
 
-            // para a String filme foi executado após tentativas de ordenação e construção e com consulta!
+            // para a String filme foi executado após tentativas e com consulta na estruturação das variaveis!
 
             String titulo1 = "";
             String titulo2 = "";
@@ -936,7 +936,7 @@ public class Funcoes01 {
 
                 // guardar os 3 melhores filmes
 
-                if (pontos > pontos1) {//feito após tentativasb e depois consulta!
+                if (pontos > pontos1) {//após tentativas, com consulta para obter a ordem correta!
 
                     pontos3 = pontos2;
                     titulo3 = titulo2;
@@ -1138,8 +1138,7 @@ public class Funcoes01 {
 
         consultarFicheiros("GrandeEcra/File/GrandeEcra_Copyright.txt");
     }
-
-
+                          // +-+-+-+-+-++ FINAL -++-+--+-+-+
 }
 
 
