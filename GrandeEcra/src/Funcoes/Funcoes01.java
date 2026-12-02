@@ -9,67 +9,8 @@ import java.util.Scanner;
 import static Menus.MenuAdmin.menuAdmin;
 import static Menus.MenuCliente.menuCliente;
 
+
 public class Funcoes01 {
-
-    /**
-     * Função que permite ver o menu inicial
-     *
-     * @throws FileNotFoundException Retorna o menu inicial com as opções de escolha para cliente e admin
-     */
-    public static void menuInicial() throws FileNotFoundException {
-
-        Scanner input = new Scanner(System.in);
-
-        int opcao;
-
-        do {
-            System.out.println("\n =========== GRANDEECRA ===========");
-            System.out.println("\n Grandes histórias merecem um grande ecrã.");
-
-            System.out.println("\n1.Cliente");
-            System.out.println("2.Admin");
-            System.out.println("0.Sair");
-
-            System.out.print("\nOpção: ");
-            opcao = input.nextInt();
-
-
-            switch (opcao) {
-
-                case 1:// Cliente
-                    menuCliente();
-                    System.out.println("Cliente");
-                    input.nextLine(); //Limpa o buffer
-                    break;
-
-                case 2:// Admin
-
-                    System.out.print("Username: ");
-                    String usernameInput = input.next();
-
-                    System.out.print("Password: ");
-                    String passwordInput = input.next();
-
-                    if (lerUserPass("GrandeEcra/File/GrandeEcra_AdminLogin.csv", usernameInput, passwordInput)) {
-                        menuAdmin();
-                    } else {
-                        System.out.println("Credenciais inválidas!");
-                    }
-                    break;
-
-                case 0:
-                    System.out.println("Sair");
-                    mostrarCopyright(); // apresentação do copyright
-                    break;
-
-                default:
-                    System.out.println("Opção Inválida!");
-                    break;
-            }
-
-        } while (opcao != 0);
-    }
-
 
     /**
      * lê o username e a password de um ficheiro csv
@@ -191,6 +132,7 @@ public class Funcoes01 {
         }
         return matriz;
     }
+
 // -+-+-+-+-+-+-+-++- INCLUIR CABEÇALHO PARA A MATRIZ -+-+-+-+-+-+-+-++-
 
     /**
@@ -253,7 +195,6 @@ public class Funcoes01 {
             System.out.println("9. Sala_Terra.csv");
             System.out.print("0. voltar: ");
             opcao = input.nextInt();
-
 
             switch (opcao) {
 
@@ -369,14 +310,16 @@ public class Funcoes01 {
 
         double valorMedioBilhete = valorMedio(matriz);
 
-        // duas casas decimais apenas
+
         System.out.println("Total de bilhetes vendidos: " + totalBilhetes);
 
         System.out.println("Receita total: " + receitaTotal + "EUR");
 
-        System.out.println("Valor médio por bilhete: " + valorMedioBilhete + "EUR");
-    }
+        //System.out.println("Valor médio por bilhete: " + valorMedioBilhete + " EUR");
 
+        // duas casas decimais apenas - após pesquisa!
+        System.out.printf("Valor médio por bilhete: %.2f EUR%n", valorMedioBilhete);
+    }
     // +-+-+-+-+-+-+-+-+ 3. Receita por sala +-+-+-+-+-+-+-
 
     /**
@@ -388,10 +331,12 @@ public class Funcoes01 {
 
         String[][] matriz = lerFicheiroParaMatrizSemCabecalho("GrandeEcra/File/GrandeEcra_Bilhetes.csv", ";");
 
+        // bilhetes por sala
         int bilhetesMar = 0;
         int bilhetesSol = 0;
         int bilhetesTerra = 0;
 
+        // receita por sala
         double receitaMar = 0;
         double receitaSol = 0;
         double receitaTerra = 0;
@@ -478,12 +423,82 @@ public class Funcoes01 {
 
 
     //-+-+-+-+-++-+-+-++-+-+-+ 5. Top 3 filmes com maior receita  +-+-+-++-+-+-+-+-+-
-    // TODO:
-    //      Calcular a receita total de cada filme e apresentar os três filmes com maior faturação, por ordem decrescente. Para cada
-    // TODO:
-    //      filme, imprimir o título, número de bilhetes vendidos e receita total. Em caso de empate, ordenar pelo título (ordem
-    //TODO:
-    //      alfabética). Se existirem menos de três filmes com vendas, apresentar apenas os existentes.
+    // TODO
+
+    /**
+     * Função que apresenta os 3 filmes com maior receita
+     *
+     * @throws FileNotFoundException
+     */
+    public static void top3FilmesMaiorReceita() throws FileNotFoundException {
+
+        // ler ficheiro dos filmes
+        String[][] matrizFilmes = lerFicheiroParaMatrizSemCabecalho("GrandeEcra/File/GrandeEcra_Filmes.csv", ";");
+
+        // ler ficheiro dos bilhetes
+        String[][] matrizBilhetes = lerFicheiroParaMatrizSemCabecalho("GrandeEcra/File/GrandeEcra_Bilhetes.csv", ";");
+
+        // guardar os filmes com maior receita
+        String filme1 = "";
+        String filme2 = "";
+        String filme3 = "";
+
+        int bilhetes1 = 0;
+        int bilhetes2 = 0;
+        int bilhetes3 = 0;
+
+        double receita1 = 0;
+        double receita2 = 0;
+        double receita3 = 0;
+
+        // filmes existentes
+        for (int linhaFilmes = 0; linhaFilmes < matrizFilmes.length; linhaFilmes++) {
+
+            String tituloDoFilme;
+            tituloDoFilme = matrizFilmes[linhaFilmes][1];
+
+            int totalBilhetes = 0;
+            double receitaTotal = 0;
+
+            // procurar as vendas do filme
+            for (int linhaBilhetes = 0;
+                 linhaBilhetes < matrizBilhetes.length;
+                 linhaBilhetes++) {
+
+                if (matrizBilhetes[linhaBilhetes][5].equals(tituloDoFilme)) {
+
+                    totalBilhetes++;
+
+                    receitaTotal = receitaTotal + Double.parseDouble(matrizBilhetes[linhaBilhetes][10]); // valor do bilhete
+                }
+            }
+
+            // filmes com vendas
+
+            // guardar o filme em 1º lugar
+
+            // guardar o filme em 2º lugar
+
+            // guardar o filme em 3º lugar
+
+            System.out.println("\n+-+-+-+-+--+-+ TOP 3 FILMES COM A MAIOR RECEITA +-+-+-+-+-+-+-+-");
+
+            System.out.println("\n1º Lugar");
+            System.out.println("Título: " + filme1);
+            System.out.println("Bilhetes vendidos: " + bilhetes1);
+            System.out.println("Receita total: " + receita1 + " EUR");
+
+            System.out.println("\n2º Lugar");
+            System.out.println("Título: " + filme2);
+            System.out.println("Bilhetes vendidos: " + bilhetes2);
+            System.out.println("Receita total: " + receita2 + " EUR");
+
+            System.out.println("\n2º Lugar");
+            System.out.println("Título: " + filme3);
+            System.out.println("Bilhetes vendidos: " + bilhetes3);
+            System.out.println("Receita total: " + receita3 + " EUR");
+        }
+    }
 
 
     // +-+-+-+-+-+-+-+-+-+--++-+- 6. Resetar lotação de uma sala -+-+-+-+--+-+-+-+-
@@ -612,7 +627,7 @@ public class Funcoes01 {
 
 
     // -+-+-+-+-+--+-+-+-+-+--+ 2. Consultar cartaz cinematográfico -+-+-+-+-+-+-+-+---+-+
-    // TODO: reutilizar a função "consultarFicheiros
+    //reutilizar a função "consultarFicheiros
 
     /**
      * Função que apresenta o cartaz cinematográfico
@@ -625,19 +640,8 @@ public class Funcoes01 {
     }
 
     // +-+-+-+-++-+-+-+-+-+-+-+ 3. Pesquisar filmes +--+-+-+--+-+-+--+-+-+-
-    // TODO: utilizar a função receitaPorFilme
 
-    /*public static void pesquisarMusicasGenero(String[][] matriz, String genero) {
-
-        System.out.println("Músicas de " + genero);
-
-        for (int linha = 0; linha < matriz.length; linha++) {
-
-            if (matriz[linha][2].equals(genero)) {
-                System.out.println(matriz[linha][1] + " | " + matriz[linha][0]);
-            }
-
-        }*/
+    // reutilizar a função receitaPorFilme
 
     /**
      * Função que pesquisa filmes por género
@@ -687,14 +691,12 @@ public class Funcoes01 {
     // +-+-+-+-+-+-+-+-+-+-+- 4. Visualizar mapa de uma sala +-+-+-+-+-+-+
 
 
-  /* TODO: reaproveitar:
-   receitaPorSala()
-    receitaPorFilme()
-    resetarLotacaoSala()*/
-
+  /*reaproveitar:
+   receitaPorSala() + receitaPorFilme() + resetarLotacaoSala()*/
 
     /**
      * Função que permite visualizar o mapa da sala inserindo "O" e "X" de acordo com a disponibilidade
+     *
      * @throws FileNotFoundException
      */
     public static void visualizarMapaSala() throws FileNotFoundException {
@@ -704,12 +706,11 @@ public class Funcoes01 {
         // pergunta ao utilizador
         System.out.println("Escolha entre as salas: Mar | Terra | Sol");
         System.out.print("Nome da sala escolhida: ");
+        input.nextLine(); // limpa o buffer pois se desse enter antes da resposta retornava erro
         String nomeSala = input.nextLine();
 
         // lê o ficheiro
-        String[][] matriz = lerFicheiroParaMatrizIncluindoCabecalho(
-                "GrandeEcra/File/Sala_" + nomeSala + ".csv",
-                ";");
+        String[][] matriz = lerFicheiroParaMatrizIncluindoCabecalho("GrandeEcra/File/Sala_" + nomeSala + ".csv", ";");
 
         int lugaresLivres = 0;
         int lugaresOcupados = 0;
@@ -717,10 +718,11 @@ public class Funcoes01 {
         // letras das filas da sala
         String[] letras = {
 
-                "A", "B", "C", "D", "E", "F", "G",
-                "H", "I", "J", "K", "L", "M", "N",
-                "O", "P", "Q", "R", "S", "T", "U",
-                "V", "W", "X", "Y", "Z"
+                "A", "B", "C", "D", "E", "F",
+                "G", "H", "I", "J", "K", "L",
+                "M", "N", "O", "P", "Q", "R",
+                "S", "T", "U", "V", "W", "X",
+                "Y", "Z"
         };
 
         System.out.println("Sala " + nomeSala);
@@ -773,8 +775,7 @@ public class Funcoes01 {
 
         System.out.println("O - Disponível || X - Ocupado");
 
-        System.out.println(
-                "Lotação: " + lotacaoTotal + "  Disponíveis: " + lugaresLivres + "  Ocupados: " + lugaresOcupados);
+        System.out.println("Lotação: " + lotacaoTotal + "  Disponíveis: " + lugaresLivres + "  Ocupados: " + lugaresOcupados);
 
         // apresentar a taxa de ocupação com duas casas decimais
         System.out.printf("Taxa de ocupação é de: %.2f%%%n", taxaOcupacao);
@@ -782,7 +783,7 @@ public class Funcoes01 {
 
 
 // +-+-+-+-+-+-+-+-+-+-+- 5. Reservar bilhetes +-+-+-+-+-+-+
-/*TODO: reutilizar
+/*reutilizar
     visualizarMapaSala() antes da reserva e aposs reservar
     lerFicheiroParaMatrizIncluindoCabecalho() ler a sala
     escreverMatrizFicheiro()
@@ -798,7 +799,7 @@ public class Funcoes01 {
 
         Scanner input = new Scanner(System.in);
 
-        // escolher a sala que pretende reservar
+        // escolher a sala que pretende fazer a reserva
         System.out.println("Escolha uma sala: Mar | Terra | Sol");
         System.out.print("Sala: ");
         String nomeSala = input.nextLine();
@@ -819,330 +820,335 @@ public class Funcoes01 {
             }
         }
 
-        if (lugaresLivres == 0) { // se não existirem lugares livres
+        if (lugaresLivres == 0) { // se não existem lugares livres
 
-            System.out.println("Sala completa.");
+            System.out.println("Sala está completa.");
 
             return;
         }
+
+
+        System.out.print("Quantidade de bilhetes: ");
+        int quantidadeBilhetes = input.nextInt();
+
+
+        while (quantidadeBilhetes <= 0 && quantidadeBilhetes > lugaresLivres) {
+
+            System.out.println("Quantidade de bilhetes: ");
+            quantidadeBilhetes = input.nextInt();
+        }
+
+
         // TODO: solicitar quantidade de bilhetes
-
-
         // =============== INCOMPLETO ====================
     }
 
-        //+-+-+-+-+-+-+-+-+--+-+-+ 6. Recomendar filmes +--+-+-+-+-+--+
 
-        /**
-         * Função que recomenda filmes ao cliente
-         *
-         * @throws FileNotFoundException
-         */
-        public static void recomendarFilmes () throws FileNotFoundException {
+    //+-+-+-+-+-+-+-+-+--+-+-+ 6. Recomendar filmes +--+-+-+-+-+--+
 
-            Scanner input = new Scanner(System.in);
+    /**
+     * Função que recomenda filmes ao cliente
+     *
+     * @throws FileNotFoundException
+     */
+    public static void recomendarFilmes() throws FileNotFoundException {
 
-            // ler o catálogo de filmes
-            String[][] matriz = lerFicheiroParaMatrizSemCabecalho("GrandeEcra/File/GrandeEcra_Filmes.csv", ";");
+        Scanner input = new Scanner(System.in);
 
-            // dados do cliente
-            System.out.print("Idade do cliente: ");
-            int idadeRecomendada = input.nextInt();
+        // ler o ficheiro de filmes
+        String[][] matriz = lerFicheiroParaMatrizSemCabecalho("GrandeEcra/File/GrandeEcra_Filmes.csv", ";");
 
-            input.nextLine(); //Limpa o buffer
+        // dados do cliente
+        System.out.print("Idade do cliente: ");
+        int idadeRecomendada = input.nextInt();
 
-            System.out.print("Género preferido: ");
-            String generoPreferido = input.nextLine();
+        input.nextLine(); //Limpa o buffer
 
-
-            System.out.print("Tempo disponível (minutos): ");
-            int tempoDisponivel = input.nextInt();
-
-            System.out.print("Ano mínimo de lançamento: ");
-            int anoMinimoLancamento = input.nextInt();
+        System.out.print("Género preferido: ");
+        String generoPreferido = input.nextLine();
 
 
-            // guardar o nome dos 3 melhores filmes encontrados
+        System.out.print("Tempo disponível (minutos): ");
+        int tempoDisponivel = input.nextInt();
 
-            // para a String filme foi executado após tentativas e com consulta na estruturação das variaveis!
-
-            String titulo1 = "";
-            String titulo2 = "";
-            String titulo3 = "";
-
-            String genero1 = "";
-            String genero2 = "";
-            String genero3 = "";
-
-            int duracao1 = 0;
-            int duracao2 = 0;
-            int duracao3 = 0;
-
-            // classificação dos filmes
-            double classificacao1 = 0;
-            double classificacao2 = 0;
-            double classificacao3 = 0;
-
-            // pontuação dos filmes começa a zero
-            int pontos1 = 0;
-            int pontos2 = 0;
-            int pontos3 = 0;
+        System.out.print("Ano mínimo de lançamento: ");
+        int anoMinimoLancamento = input.nextInt();
 
 
-            // percorrer todos os filmes do ficheiro
-            for (int linha = 0; linha < matriz.length; linha++) {
-
-                String titulo = matriz[linha][1];
-                String generoFilme = matriz[linha][2];
-
-                int ano = Integer.parseInt(matriz[linha][4]);
-
-                int duracao = Integer.parseInt(matriz[linha][5]);
-
-                int idadeMinima = Integer.parseInt(matriz[linha][6]);
-
-                double classificacao = Double.parseDouble(matriz[linha][7]);
-
-                int pontos = 0; // pontuação filme atual apos percorrer o ciclo
+        // guardar o nome dos 3 melhores filmes encontrados
 
 
-                //avaliados os filmes para a idade do cliente
+        String titulo1 = "";
+        String titulo2 = "";
+        String titulo3 = "";
 
-                if (idadeRecomendada >= idadeMinima) { // Idade inferior à idade mínima do filme --> Excluir Filme
-                    pontos = 0;
+        String genero1 = "";
+        String genero2 = "";
+        String genero3 = "";
 
-                    if (generoFilme.equalsIgnoreCase(generoPreferido)) {
-                        pontos += 30;
-                    }
+        int duracao1 = 0;
+        int duracao2 = 0;
+        int duracao3 = 0;
 
-                    if (duracao <= tempoDisponivel) {
-                        pontos += 20;
-                    }
+        // classificação dos filmes
+        double classificacao1 = 0;
+        double classificacao2 = 0;
+        double classificacao3 = 0;
 
-                    if (ano >= anoMinimoLancamento) {
-                        pontos += 10;
-                    }
+        // pontuação dos filmes começa a zero
+        int pontos1 = 0;
+        int pontos2 = 0;
+        int pontos3 = 0;
 
-                    if (classificacao >= 8) {
-                        pontos += 20;
-                    }
 
-                    if (classificacao >= 9) {
-                        pontos += 10; // +10 adicionais
-                    }
+        // percorrer todos os filmes do ficheiro
+        for (int linha = 0; linha < matriz.length; linha++) {
+
+            String titulo = matriz[linha][1];
+            String generoFilme = matriz[linha][2];
+
+            int ano = Integer.parseInt(matriz[linha][4]);
+
+            int duracao = Integer.parseInt(matriz[linha][5]);
+
+            int idadeMinima = Integer.parseInt(matriz[linha][6]);
+
+            double classificacao = Double.parseDouble(matriz[linha][7]);
+
+            int pontos = 0; // pontuação filme atual apos percorrer o ciclo
+
+
+            //avaliados os filmes para a idade do cliente
+
+            if (idadeMinima < idadeRecomendada) { // Idade inferior à idade mínima do filme --> Excluir Filme
+                pontos = 0;
+
+                if (generoFilme.equalsIgnoreCase(generoPreferido)) {
+                    pontos += 30;
                 }
-
-                // guardar os filmes com mais pontos
-
-                // guardar os 3 melhores filmes
-
-                if (pontos > pontos1) {//após tentativas, com consulta para obter a ordem correta!
-
-                    pontos3 = pontos2;
-                    titulo3 = titulo2;
-                    genero3 = genero2;
-                    duracao3 = duracao2;
-                    classificacao3 = classificacao2;
-
-                    pontos2 = pontos1;
-                    titulo2 = titulo1;
-                    genero2 = genero1;
-                    duracao2 = duracao1;
-                    classificacao2 = classificacao1;
-
-                    pontos1 = pontos;
-                    titulo1 = titulo;
-                    genero1 = generoFilme;
-                    duracao1 = duracao;
-                    classificacao1 = classificacao;
-
-                } else if (pontos > pontos2) {
-
-                    pontos3 = pontos2;
-                    titulo3 = titulo2;
-                    genero3 = genero2;
-                    duracao3 = duracao2;
-                    classificacao3 = classificacao2;
-
-                    pontos2 = pontos;
-                    titulo2 = titulo;
-                    genero2 = generoFilme;
-                    duracao2 = duracao;
-                    classificacao2 = classificacao;
-
-                } else if (pontos > pontos3) {
-
-                    pontos3 = pontos;
-                    titulo3 = titulo;
-                    genero3 = generoFilme;
-                    duracao3 = duracao;
-                    classificacao3 = classificacao;
+                if (duracao <= tempoDisponivel) {
+                    pontos += 20;
+                }
+                if (ano >= anoMinimoLancamento) {
+                    pontos += 10;
+                }
+                if (classificacao >= 8) {
+                    pontos += 20;
+                }
+                if (classificacao >= 9) {
+                    pontos += 10; // +10 adicionais
                 }
             }
 
+            // guardar os filmes com mais pontos
 
-            // caso não existam filmes elegíveis
-            if (pontos1 == 0) {
+            // guardar os 3 melhores filmes
 
-                System.out.println("Não existem filmes elegíveis.");
+            // troca os valores de acordo com o valor obtivo.
 
-                return;
-            }
+            // o valor retornado se for maior que o valor existente na posição 1 2 ou 3, então entra nessa mesma posição fazendo com que os valores existentes desçam de posição, mantendo assim o top3
+            if (pontos > pontos1) {  //**após várias tentativas de ordenação, fiz uma consulta para obter a ordem correta e retornar os filmes corretamente!**
 
-            // apresentar os 3 filmes recomendados
-            System.out.println("+-+-+-+- FILMES RECOMENDADOS +-+--+-+");
+                pontos3 = pontos2;
+                titulo3 = titulo2;
+                genero3 = genero2;
+                duracao3 = duracao2;
+                classificacao3 = classificacao2;
 
-            System.out.println("\nFilme nr 1");
-            System.out.println("Título do filme: " + titulo1);
-            System.out.println("Classificação do filme: " + classificacao1);
-            System.out.println("Pontos do filme: " + pontos1);
-            System.out.println("Género do filme: " + genero1);
-            System.out.println("Duração do filme: " + duracao1 + " minutos");
+                pontos2 = pontos1;
+                titulo2 = titulo1;
+                genero2 = genero1;
+                duracao2 = duracao1;
+                classificacao2 = classificacao1;
 
-            // apresentar apenas se existir
-            if (pontos2 != 0) {
+                pontos1 = pontos;
+                titulo1 = titulo;
+                genero1 = generoFilme;
+                duracao1 = duracao;
+                classificacao1 = classificacao;
 
-                System.out.println("\nFilme nr 2");
-                System.out.println("Título do filme: " + titulo2);
-                System.out.println("Classificação do filme: " + classificacao2);
-                System.out.println("Pontos do filme: " + pontos2);
-                System.out.println("Género do filme: " + genero2);
-                System.out.println("Duração do filme: " + duracao2 + " minutos");
-            }
+            } else if (pontos > pontos2) {
 
-            // apresentar apenas se existir
-            if (pontos3 != 0) {
+                pontos3 = pontos2;
+                titulo3 = titulo2;
+                genero3 = genero2;
+                duracao3 = duracao2;
+                classificacao3 = classificacao2;
 
-                System.out.println("\nFilme nr 3");
-                System.out.println("Título do filme: " + titulo3);
-                System.out.println("Classificação do filme: " + classificacao3);
-                System.out.println("Pontos do filme: " + pontos3);
-                System.out.println("Género do filme: " + genero3);
-                System.out.println("Duração do filme: " + duracao3 + " minutos");
+                pontos2 = pontos;
+                titulo2 = titulo;
+                genero2 = generoFilme;
+                duracao2 = duracao;
+                classificacao2 = classificacao;
+
+            } else if (pontos > pontos3) {
+
+                pontos3 = pontos;
+                titulo3 = titulo;
+                genero3 = generoFilme;
+                duracao3 = duracao;
+                classificacao3 = classificacao;
             }
         }
+
+
+        // caso não existam filmes elegíveis
+        if (pontos1 == 0) {
+
+            System.out.println("Não existem filmes elegíveis.");
+
+            return;
+        }
+
+        // apresentar os 3 filmes recomendados
+        System.out.println("+-+-+-+- FILMES RECOMENDADOS +-+--+-+");
+
+        System.out.println("\nFilme nr 1");
+        System.out.println("Título do filme: " + titulo1);
+        System.out.println("Classificação do filme: " + classificacao1);
+        System.out.println("Pontos do filme: " + pontos1);
+        System.out.println("Género do filme: " + genero1);
+        System.out.println("Duração do filme: " + duracao1 + " minutos");
+
+        // apresentar apenas se existir
+        if (pontos2 != 0) {
+
+            System.out.println("\nFilme nr 2");
+            System.out.println("Título do filme: " + titulo2);
+            System.out.println("Classificação do filme: " + classificacao2);
+            System.out.println("Pontos do filme: " + pontos2);
+            System.out.println("Género do filme: " + genero2);
+            System.out.println("Duração do filme: " + duracao2 + " minutos");
+        }
+
+        // apresentar apenas se existir
+        if (pontos3 != 0) {
+
+            System.out.println("\nFilme nr 3");
+            System.out.println("Título do filme: " + titulo3);
+            System.out.println("Classificação do filme: " + classificacao3);
+            System.out.println("Pontos do filme: " + pontos3);
+            System.out.println("Género do filme: " + genero3);
+            System.out.println("Duração do filme: " + duracao3 + " minutos");
+        }
+    }
 
 //+-+-+-+--+-+-+--+-+-+-+-+- 7. Quiz cinematográfico +-+--+-+-+-+--+-+-+-+-+--+
-        /**
-         * Função Quiz Cinema
-         *
-         * @throws FileNotFoundException
-         */
 
-        public static void quizCinema () throws FileNotFoundException {
+    /**
+     * Função Quiz Cinema
+     *
+     * @throws FileNotFoundException
+     */
 
-            Scanner input = new Scanner(System.in);
+    public static void quizCinema() throws FileNotFoundException {
 
-            Random rd = new Random();
+        Scanner input = new Scanner(System.in);
 
-            String[][] todasPerguntas = lerFicheiroParaMatrizSemCabecalho("GrandeEcra/File/GrandeEcra_Quiz.csv", ";");
-            // imprimirMatriz(todasPerguntas);
+        Random rd = new Random();
 
-            System.out.println("==== QUIZ CINEMA ====");
-            System.out.println("1. Curta-Metragem");
-            System.out.println("2. Longa-Metragem");
-            System.out.println("3. Saga Completa");
+        String[][] todasPerguntas = lerFicheiroParaMatrizSemCabecalho("GrandeEcra/File/GrandeEcra_Quiz.csv", ";");
+        // imprimirMatriz(todasPerguntas);
 
-            System.out.print("Opção: ");
-            int opcao = input.nextInt();
+        System.out.println("==== QUIZ CINEMA ====");
+        System.out.println("1. Curta-Metragem");
+        System.out.println("2. Longa-Metragem");
+        System.out.println("3. Saga Completa");
 
-            int numeroQuestoes = 0;
+        System.out.print("Opção: ");
+        int opcao = input.nextInt();
 
-            switch (opcao) {
+        int numeroQuestoes = 0;
 
-                case 1:
-                    numeroQuestoes = 5;
-                    break;
+        switch (opcao) {
 
-                case 2:
-                    numeroQuestoes = 10;
-                    break;
+            case 1:
+                numeroQuestoes = 5;
+                break;
 
-                case 3:
-                    numeroQuestoes = 20;
-                    break;
+            case 2:
+                numeroQuestoes = 10;
+                break;
 
-                default:
-                    System.out.println("Opção inválida...");
-                    return;
-            }
+            case 3:
+                numeroQuestoes = 20;
+                break;
 
-
-            int respostaCorreta = 0;
-            int respostaErrada = 0;
-
-            for (int linha = 0; linha < numeroQuestoes; linha++) {
-
-                int indexSorteado = rd.nextInt(todasPerguntas.length);
-
-                System.out.println("Pergunta com index: " + indexSorteado);
-
-
-
-                System.out.println("========================== PERGUNTA DE CINEMA ==========================");
-                int questoes=linha+1;// incrementa 1 numero ao numero de questões
-                System.out.println("Introduza apenas números entre 1 e 4.");
-                System.out.println("\n");
-                System.out.println("Pergunta " + (questoes) + " de " + numeroQuestoes + ": " + todasPerguntas[indexSorteado][0]);
-
-                // opções de resposta
-                System.out.println("1. " + todasPerguntas[indexSorteado][1]);
-                System.out.println("2. " + todasPerguntas[indexSorteado][2]);
-                System.out.println("3. " + todasPerguntas[indexSorteado][3]);
-                System.out.println("4. " + todasPerguntas[indexSorteado][4]);
-
-                System.out.print("Resposta: ");
-                int respostaJogador = input.nextInt();
-                int respostaCerta = Integer.parseInt(todasPerguntas[indexSorteado][5]);
-
-                if (respostaJogador == respostaCerta) { // se a resposta for igual a resposta certa
-                    System.out.println("Resposta correta");
-                    respostaCorreta++;
-                } else {
-                    System.out.println("Resposta errada desta vez, a resposta correta seria a opção: " + respostaCerta);
-
-                    respostaErrada++;
-                }
-            }
-           // percentagem de sucesso
-            double taxa = ((double) respostaCorreta / numeroQuestoes) * 100;
-            String classificacao;
-
-            if (taxa == 100) {
-                classificacao = "Oscar de ouro";
-            } else if (taxa >= 75) {
-                classificacao = "Spielberg da freguesia";
-            } else if (taxa >= 50) {
-                classificacao = "Cinefilo de bancada";
-            } else if (taxa >= 25) {
-                classificacao = "So ve ao domingo à tarde";
-            } else {
-                classificacao = "Veio pelas pipocas";
-            }
-            System.out.println("\n***** QUIZ TERMINADO *****");
-
-            System.out.println("Corretas: " + respostaCorreta + "/" +numeroQuestoes + " | Incorretas " + respostaErrada +"/" + numeroQuestoes);
-            System.out.println("Percentagem de sucesso: " + taxa + "%");
-            System.out.println("Classificação: " + classificacao);
+            default:
+                System.out.println("Opção inválida...");
+                return;
         }
 
 
-        //+-+-+-+-+-+-+-+-+-+--+  SAÍDA DO PROGRAMA +-+--+-+-+-+-+-+-+-++-+
-   /**
+        int respostaCorreta = 0;
+        int respostaErrada = 0;
+
+        for (int linha = 0; linha < numeroQuestoes; linha++) {
+
+            int indexSorteado = rd.nextInt(todasPerguntas.length);
+
+            System.out.println("Pergunta com index: " + indexSorteado);
+
+
+            System.out.println("+-+-+-++-+- PERGUNTA DE CINEMA +-+-+-+-+-+-+");
+            int questoes = linha + 1;// incrementa 1 numero ao numero de questões
+            System.out.println("Introduza apenas números entre 1 e 4.");
+            System.out.println("\n");
+            System.out.println("Pergunta " + questoes + " de " + numeroQuestoes + ": " + todasPerguntas[indexSorteado][0]);
+
+            // opções de resposta
+            System.out.println("1. " + todasPerguntas[indexSorteado][1]);
+            System.out.println("2. " + todasPerguntas[indexSorteado][2]);
+            System.out.println("3. " + todasPerguntas[indexSorteado][3]);
+            System.out.println("4. " + todasPerguntas[indexSorteado][4]);
+
+            System.out.print("Resposta: ");
+            int respostaJogador = input.nextInt();
+            int respostaCerta = Integer.parseInt(todasPerguntas[indexSorteado][5]);
+
+            if (respostaJogador == respostaCerta) { // se a resposta for igual a resposta certa
+                System.out.println("Resposta correta");
+                respostaCorreta++;
+            } else {
+                System.out.println("Resposta errada desta vez, a resposta correta seria a opção: " + respostaCerta);
+
+                respostaErrada++;
+            }
+        }
+        // percentagem de sucesso
+        double taxa = ((double) respostaCorreta / numeroQuestoes) * 100;
+        String classificacao;
+
+        if (taxa == 100) {
+            classificacao = "Oscar de ouro";
+        } else if (taxa >= 75) {
+            classificacao = "Spielberg da freguesia";
+        } else if (taxa >= 50) {
+            classificacao = "Cinefilo de bancada";
+        } else if (taxa >= 25) {
+            classificacao = "So ve ao domingo à tarde";
+        } else {
+            classificacao = "Veio pelas pipocas";
+        }
+        System.out.println("\n ***** QUIZ TERMINADO *****");
+
+        System.out.println("Corretas: " + respostaCorreta + "/" + numeroQuestoes + " | Incorretas " + respostaErrada + "/" + numeroQuestoes);
+        System.out.println("Percentagem de sucesso: " + taxa + "%");
+        System.out.println("Classificação: " + classificacao);
+    }
+
+
+    //+-+-+-+-+-+-+-+-+-+--+  SAÍDA DO PROGRAMA +-+--+-+-+-+-+-+-+-++-+
+
+    /**
      * Função que apresenta os créditos do projeto
      *
      * @throws FileNotFoundException
      */
-   // menu Inicial-> case 0
+    // menu Inicial-> case 0
     public static void mostrarCopyright() throws FileNotFoundException {
 
         consultarFicheiros("GrandeEcra/File/GrandeEcra_Copyright.txt");
     }
-                          // +-+-+-+-+-++ FINAL -++-+--+-+-+
 }
-
-
-
-
-
-
+// +-+-+-+-+-++ FINAL -++-+--+-+-+

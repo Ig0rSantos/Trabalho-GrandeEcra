@@ -4,11 +4,12 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 import static Funcoes.Funcoes01.*;
+import static Menus.Menu.menuInicial;
 
 public class MenuCliente {
 
 
-    public static void menuCliente () throws FileNotFoundException {
+    public static void menuCliente() throws FileNotFoundException {
 
         Scanner input = new Scanner(System.in);
 
@@ -53,13 +54,12 @@ public class MenuCliente {
                     break;
 
                 case 5:
-                    // TODO: reservarBilhetes()
+                    reservarBilhetes();
                     System.out.println("\n ** EM CONTRUÇÃO **!");
                     break;
 
                 case 6:
                     recomendarFilmes();
-                    System.out.println("\n Escolha um dos três!!");
                     break;
 
                 case 7:

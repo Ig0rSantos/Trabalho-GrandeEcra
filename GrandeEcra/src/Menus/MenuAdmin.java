@@ -1,8 +1,6 @@
 package Menus;
-
 import java.io.FileNotFoundException;
 import java.util.Scanner;
-
 import static Funcoes.Funcoes01.*;
 
 
@@ -50,7 +48,8 @@ public class MenuAdmin {
                     receitaPorFilme();
                     break;
                 case 5:
-                    // TODO: preciso criar função
+                    // TODO: preciso criar função total
+                    top3FilmesMaiorReceita();
                     System.out.println("Top 3 filmes com maior receita");
                     break;
                 case 6:
@@ -61,11 +60,4 @@ public class MenuAdmin {
 
         } while (opcao != 0);
     }
-    public static void main(String[] args) throws FileNotFoundException {
-
-        // menu inicial que esta na pasta funcoes onde tem o menu do admin e opções
-        menuInicial();
-
-    }
 }
-
